@@ -1,0 +1,18 @@
+services:
+  - type: worker
+    name: discord-quest-scanner
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    autoDeploy: true
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: DISCORD_GUILD_ID
+        sync: false
+      - key: QUEST_CHANNEL_ID
+        sync: false
+      - key: SCAN_INTERVAL_SECONDS
+        value: "900"
+      - key: QUEST_SOURCE_URL
+        sync: false
